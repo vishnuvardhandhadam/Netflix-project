@@ -1,0 +1,16 @@
+#!/bin/bash
+
+sudo apt update && sudo apt upgrade -y
+sudo apt install git nginx -y
+
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install nodejs -y
+sudo npm install -g pm2
+
+cd /home/ubuntu
+git clone https://github.com/your-username/netflix-clone.git
+cd netflix-clone/frontend
+npm install
+npm run build
+
+sudo systemctl restart nginx
